@@ -2,22 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>HS repro</title>
-  <!-- remove the existing obfuscated ZoomInfo tag from the page first -->
-<script>window._zi_fc = { projectKey: '2e61375205baa31f0152181d2ed223' };</script>
-<script src="http://localhost:3100/formcomplete.js"></script>
-  </head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain form regression test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: .25rem; }
+    input, select { width: 100%; padding: .5rem; box-sizing: border-box; }
+  </style>
+</head>
 <body>
-  <div id="hs-form-target"></div>
+  <h1>Plain form (regression)</h1>
 
-  <script charset="utf-8" src="https://js.hsforms.net/forms/embed/v2.js"></script>
-  <script>
-    hbspt.forms.create({
-      portalId: "8489105",
-      formId: "3d2c1748-6446-4ac8-81b2-13456597cefb",
-      region: "na1",
-      target: "#hs-form-target"
-    });
-  </script>
+  <form id="hsForm_3d2c1748-6446-4ac8-81b2-13456597cefb" onsubmit="event.preventDefault(); alert('submitted');">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Business email">
+    </div>
+
+    <div class="field">
+      <label for="firstname">First name</label>
+      <input type="text" id="firstname" name="firstname">
+    </div>
+
+    <div class="field">
+      <label for="lastname">Last name</label>
+      <input type="text" id="lastname" name="lastname">
+    </div>
+
+    <div class="field">
+      <label for="company">Company</label>
+      <input type="text" id="company" name="company">
+    </div>
+
+    <div class="field">
+      <label for="hq_country">HQ Country</label>
+      <select id="hq_country" name="hq_country" required>
+        <option value="" disabled selected>Please Select</option>
+        <option value="United States">United States</option>
+        <option value="Canada">Canada</option>
+        <option value="Mexico">Mexico</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="hq_state">HQ State</label>
+      <select id="hq_state" name="hq_state">
+        <option value="" disabled selected>Please Select</option>
+        <option value="California">California</option>
+        <option value="New York">New York</option>
+        <option value="Texas">Texas</option>
+        <option value="Ontario">Ontario</option>
+      </select>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- Local dev build of the FormComplete client (npx webpack serve --env platform=staging) -->
+  <script>window._zi_fc = { projectKey: '2e61375205baa31f0152181d2ed223' };</script>
+  <script src="http://localhost:3100/formcomplete.js"></script>
 </body>
 </html>
